@@ -33,6 +33,12 @@
 
     <div class="tiles" id="tiles"></div>
 
+    <section class="group">
+      <h2>Errands <button type="button" class="h-act" id="btn-alerts" hidden>Turn on alerts</button></h2>
+      <div class="rows" id="errands"></div>
+      <p class="error" id="er-list-error"></p>
+    </section>
+
     <section class="group" id="g-pending" hidden>
       <h2>Needs you</h2>
       <div class="rows" id="pending"></div>
@@ -88,7 +94,40 @@
     <form id="sheet-form"><input id="sheet-input" placeholder="Message this agent" enterkeyhint="send"></form>
   </dialog>
 
+  <dialog id="errand" class="sheet">
+    <header><h3 id="er-title">New errand</h3><button type="button" id="er-close">Done</button></header>
+    <div class="er-body">
+      <div id="er-ask">
+        <p class="hint">Who should answer you, and about what? Butler drafts the email; nothing is sent until you press Start.</p>
+        <div class="er-say">
+          <textarea id="er-text" rows="4" placeholder="Email the package room: my Amazon package delivered Tuesday is missing"></textarea>
+          <button type="button" id="er-mic" class="er-mic" aria-label="Talk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+          </button>
+        </div>
+        <button type="button" class="wide primary" id="er-draft">Draft it</button>
+      </div>
+      <div id="er-edit" hidden>
+        <pre id="er-reply" class="er-reply" hidden></pre>
+        <label>To<input id="er-to" type="email" autocomplete="off" autocapitalize="off"></label>
+        <label>Subject<input id="er-subject" autocomplete="off"></label>
+        <label>Message<textarea id="er-body" rows="9"></textarea></label>
+        <label>Follow up every (hours)<input id="er-everyHours" type="number" min="1" max="24" inputmode="numeric"></label>
+        <p class="hint" id="er-sent"></p>
+        <div class="er-acts">
+          <button type="button" class="primary" id="er-start">Start</button>
+          <button type="button" id="er-save">Save</button>
+          <button type="button" id="er-stop">Stop</button>
+          <button type="button" class="primary" id="er-resume">Keep pinging</button>
+          <button type="button" class="danger" id="er-delete">Delete</button>
+        </div>
+      </div>
+      <p class="error" id="er-error"></p>
+    </div>
+  </dialog>
+
   <script src="/md.js"></script>
+  <script src="/errands.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

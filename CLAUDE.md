@@ -31,7 +31,8 @@ for what it does and how the pieces fit.
 - `src/agents/`: herdr CLI wrapper, the fleet (spawn, read, tell, needs-you detection),
   and recipes (orchestrate, mole_animate, model_3d, research).
 - `src/relay.js` + `remote/`: the phone. `remote/` is a Vercel app (plain functions,
-  Upstash Redis over REST, no dependencies); `relay.js` is the PC side that polls it.
+  Upstash Redis over REST); its errands (`remote/lib/errands.js`, run by `api/tick.js` every 30
+  minutes) email by Gmail SMTP and IMAP and push to the phone, so they work with the PC off; `relay.js` is the PC side that polls it.
   `remote/public/md.js` is a copy of `renderer/md.js`: keep them identical.
 - `src/routines.js`: repeating actions with jittered timing (anti-AFK mouse).
 - `win/`: `winhost.ps1` + `ButlerHost.cs` (input, screenshots, windows), `butler-keys.ahk`

@@ -101,11 +101,11 @@ button { cursor: pointer; }
 .composer button { width: 34px; height: 34px; margin-bottom: 2px; border-radius: 17px; background: var(--blue); color: #fff; display: grid; place-items: center; opacity: 0.4; }
 .composer.ready button { opacity: 1; }
 
-dialog#sheet { inset: auto 0 0 0; width: 100%; max-width: 640px; margin: 0 auto; max-height: 86dvh; border: 0; border-radius: 14px 14px 0 0; background: var(--cell); color: var(--label); padding: 0 0 calc(env(safe-area-inset-bottom) + 12px); }
-dialog#sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
-#sheet header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 0.5px solid var(--sep); }
-#sheet h3 { font-size: 17px; font-weight: 600; }
-#sheet header button { color: var(--blue); font-weight: 600; font-size: 17px; }
+dialog#sheet, dialog.sheet { inset: auto 0 0 0; width: 100%; max-width: 640px; margin: 0 auto; max-height: 86dvh; border: 0; border-radius: 14px 14px 0 0; background: var(--cell); color: var(--label); padding: 0 0 calc(env(safe-area-inset-bottom) + 12px); }
+dialog#sheet::backdrop, dialog.sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
+#sheet header, .sheet header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 0.5px solid var(--sep); }
+#sheet h3, .sheet h3 { font-size: 17px; font-weight: 600; }
+#sheet header button, .sheet header button { color: var(--blue); font-weight: 600; font-size: 17px; }
 #sheet-screen { margin: 12px; padding: 10px; background: #000; border-radius: 10px; font: 11px/1.35 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; max-height: 48dvh; overflow: auto; }
 .keys { display: flex; gap: 8px; padding: 0 12px 10px; flex-wrap: wrap; }
 .keys button { height: 36px; min-width: 52px; padding: 0 12px; border-radius: 10px; background: var(--cell-2); font-weight: 600; font-size: 15px; }
@@ -125,3 +125,20 @@ dialog#sheet::backdrop { background: rgba(0, 0, 0, 0.5); }
 .recording canvas { flex: 1; min-width: 0; height: 28px; }
 .recording span { font-variant-numeric: tabular-nums; color: var(--label-2); font-size: 15px; }
 .composer.recording-on textarea, .composer.recording-on #send { display: none; }
+
+/* ── errands ───────────────────────────────────────────── */
+.group h2 .h-act { float: right; margin-right: 16px; color: var(--blue); font-size: 13px; text-transform: none; }
+.row.add .t { color: var(--blue); }
+.er-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: calc(86dvh - 60px); }
+.er-body .hint { font-size: 13px; color: var(--label-2); }
+.er-body label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--label-2); margin-bottom: 10px; }
+.er-body input, .er-body textarea { width: 100%; border-radius: 10px; background: var(--bg); color: var(--label); padding: 10px 12px; font-size: 16px; border: 0.5px solid var(--sep); resize: vertical; }
+.er-say { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; }
+.er-mic { width: 44px; height: 44px; flex: none; border-radius: 22px; display: grid; place-items: center; background: var(--cell-2); }
+.er-mic.live { background: var(--red); animation: rec 1.2s ease-in-out infinite; }
+.er-reply { white-space: pre-wrap; background: rgba(255, 159, 10, 0.12); border-radius: 10px; padding: 10px 12px; font: 15px/1.4 var(--font); margin-bottom: 10px; }
+.er-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.er-acts button, .wide { flex: 1; min-width: 30%; height: 44px; border-radius: 10px; background: var(--cell-2); font-weight: 600; }
+.er-body button.primary { background: var(--blue); }
+.er-body button.danger { color: var(--red); }
+.er-body button:disabled { opacity: 0.4; }

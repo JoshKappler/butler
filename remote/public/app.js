@@ -195,6 +195,7 @@
       for (const e of r.events) cursor = Math.max(cursor, e.id);
       render(r.pcOnline, r.pcSeen);
     } catch { return; }
+    errands.refresh();
     schedule(1500);
   }
 
@@ -273,6 +274,7 @@
 
   // ── voice: hold the mic to talk, or tap once to start and again to stop ─
   let recorder = null, chunks = [], recStart = 0, recTick = null, meterStop = null, holdMode = false;
+  let onTranscript = null; // set while the errand sheet is listening
   const mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 
   async function startRecording() {
@@ -338,7 +340,10 @@
 
   async function sendRecording(type) {
     const blob = new Blob(chunks, { type: type || 'audio/mp4' });
-    if (Date.now() - recStart < 400 || blob.size < 800) return;
+    if (Date.now() - recStart < 400 || blob.size < 800) {
+      if (onTranscript) { const f = onTranscript; onTranscript = null; f(''); }
+      return;
+    }
     $('mic').classList.add('busy');
     const pending = add('bubble you working', 'Transcribing');
     try {
@@ -350,11 +355,13 @@
       if (res.status === 401) { showLogin(); return; }
       if (!res.ok) throw new Error(data.error || res.status);
       pending.remove();
+      if (onTranscript) { const f = onTranscript; onTranscript = null; f(data.text || ''); return; }
       if (!data.text) { add('note', 'Heard nothing'); return; }
       add('bubble you', data.text);
       await command({ kind: 'text', text: data.text });
     } catch (err) {
       pending.remove();
+      if (onTranscript) { const f = onTranscript; onTranscript = null; f(''); }
       add('note needs', `Voice failed: ${err.message}`);
     } finally {
       $('mic').classList.remove('busy');
@@ -408,6 +415,18 @@
     await command({ kind: 'tool', name: 'agents', args: { action: 'tell', target: sheetTarget, text: v } });
     setTimeout(readAgent, 1500);
   };
+
+  // The errand sheet records with the same mic and gets the words back.
+  const errands = window.ButlerErrands({
+    api, $,
+    listen: async (onText) => {
+      onTranscript = onText;
+      await startRecording();
+      if (!recorder) { onTranscript = null; onText(''); }
+      return stopRecording;
+    },
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) errands.refresh(); });
 
   start();
 })();

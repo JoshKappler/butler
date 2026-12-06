@@ -2,5 +2,13 @@
   "name": "butler-remote",
   "private": true,
   "description": "Private relay between your phone and Butler on your PC. Deploy this folder to Vercel.",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "imapflow": "^2.12.2",
+    "mailparser": "^3.15.2",
+    "nodemailer": "^10.6.4",
+    "web-push": "^4.0.0"
+  }
 }

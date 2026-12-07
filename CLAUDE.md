@@ -1,7 +1,7 @@
 # CLAUDE.md: Butler
 
 Voice and desktop agent for Josh's Windows 11 PC (BOFFY). Electron app; see `README.md`
-for what it does and how the pieces fit.
+for what it does and how the pieces fit. Open work is in `TODO.md`: read it first.
 
 ## Layout
 
